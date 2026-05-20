@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}History · Meta Ads Lead Report{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>Upload history</h1>
+  <a class="btn primary" href="/upload">+ New upload</a>
+</div>
+
+{% if uploads %}
+<table class="data">
+  <thead>
+    <tr>
+      <th>Uploaded</th>
+      <th>File</th>
+      <th>By</th>
+      <th>Rows</th>
+      <th>Date range covered</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in uploads %}
+    <tr>
+      <td>{{ u.uploaded_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>{{ u.filename }}</td>
+      <td>{{ u.uploaded_by or "—" }}</td>
+      <td>{{ u.row_count }}</td>
+      <td>
+        {% if u.date_range_start %}{{ u.date_range_start }} → {{ u.date_range_end }}
+        {% else %}—{% endif %}
+      </td>
+      <td><a href="/uploads/{{ u.id }}">Open dashboard →</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">
+  <p>No uploads yet.</p>
+  <p><a class="btn primary" href="/upload">Upload your first CSV</a></p>
+</div>
+{% endif %}
+{% endblock %}

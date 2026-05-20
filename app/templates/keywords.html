@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Keywords · Meta Ads Lead Report{% endblock %}
+{% block body %}
+<a class="back" href="/">← All uploads</a>
+<h1>Hospitality keywords</h1>
+<p class="muted">Whole-word patterns that instantly tag a company as hospitality without calling Claude. Case-insensitive. Edit them as the team learns what works.</p>
+
+<form method="post" action="/settings/keywords/add" class="inline-form">
+  <input type="text" name="pattern" placeholder="new keyword (e.g. boutique-hotel)" required>
+  <input type="text" name="notes" placeholder="optional note">
+  <button type="submit" class="btn primary">Add keyword</button>
+</form>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>Keyword</th>
+      <th>Active</th>
+      <th>Notes</th>
+      <th>Added</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for k in keywords %}
+    <tr>
+      <td><code>{{ k.pattern }}</code></td>
+      <td>{{ "Yes" if k.active else "No" }}</td>
+      <td>{{ k.notes or "—" }}</td>
+      <td>{{ k.created_at.strftime("%Y-%m-%d") }}</td>
+      <td>
+        <form method="post" action="/settings/keywords/{{ k.id }}/toggle">
+          <button>{{ "Disable" if k.active else "Enable" }}</button>
+        </form>
+      </td>
+      <td>
+        <form method="post" action="/settings/keywords/{{ k.id }}/delete"
+              onsubmit="return confirm('Delete this keyword?')">
+          <button class="danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">No keywords yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

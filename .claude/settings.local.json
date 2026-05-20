@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version; if \\($env:ANTHROPIC_API_KEY\\) { \"ANTHROPIC_API_KEY: set \\($\\($env:ANTHROPIC_API_KEY.Length\\) chars\\)\" } else { \"ANTHROPIC_API_KEY: not set\" })",
+      "PowerShell(py --version 2>&1)",
+      "PowerShell(py -3 --version 2>&1)",
+      "PowerShell(Get-Command python3 -ErrorAction SilentlyContinue)"
+    ]
+  }
+}

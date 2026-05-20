@@ -1,0 +1,25 @@
+databases:
+  - name: metaads-db
+    plan: free
+    databaseName: metaads
+    user: metaads
+
+services:
+  - type: web
+    name: metaads-report
+    plan: free
+    env: python
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: metaads-db
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-haiku-4-5
+      - key: PYTHON_VERSION
+        value: 3.12.7

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Upload · Meta Ads Lead Report{% endblock %}
+{% block body %}
+<a class="back" href="/">← All uploads</a>
+<h1>Upload Leadinfo CSV</h1>
+<p class="muted">Source: Meta Ads — the file should already be filtered to Meta-driven companies in Leadinfo before exporting.</p>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+  <label>
+    Your name <span class="muted small">(optional, shown in history)</span>
+    <input type="text" name="uploaded_by" maxlength="80" placeholder="e.g. Sanne">
+  </label>
+  <label>
+    CSV file
+    <input type="file" name="file" accept=".csv,text/csv" required>
+  </label>
+  <button type="submit" class="btn primary">Upload &amp; classify</button>
+  <p class="muted small">
+    Expected columns: <code>Company Name, Country, URL, Pages, First visit, Last visit, Sessions</code>.<br>
+    Classifying a fresh batch takes a few seconds; previously-seen companies are reused from cache instantly.
+  </p>
+</form>
+{% endblock %}

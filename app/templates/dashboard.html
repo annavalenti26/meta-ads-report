@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}{{ upload.filename }} · Dashboard{% endblock %}
+{% block body %}
+<a class="back" href="/">← All uploads</a>
+<h1>{{ upload.filename }}</h1>
+
+<div class="meta">
+  <div><strong>Source:</strong> Meta Ads — all companies in this export</div>
+  <div><strong>Date range:</strong>
+    {% if upload.date_range_start %}{{ upload.date_range_start }} → {{ upload.date_range_end }}
+    {% else %}—{% endif %}
+  </div>
+  <div><strong>Uploaded:</strong>
+    {{ upload.uploaded_at.strftime("%Y-%m-%d %H:%M") }}{% if upload.uploaded_by %} by {{ upload.uploaded_by }}{% endif %}
+  </div>
+  <div><strong>Total companies:</strong> {{ metrics.total_companies }}</div>
+</div>
+
+<section class="hero">
+  <div class="card big">
+    <div class="kpi">{{ "%.0f"|format(metrics.hospitality_pct) }}%</div>
+    <div class="kpi-label">Hospitality share</div>
+    <div class="kpi-sub">{{ metrics.hospitality_count }} of {{ metrics.total_companies }} companies</div>
+  </div>
+  <div class="card">
+    <div class="kpi">{{ "%.0f"|format(metrics.hosp_session_pct) }}%</div>
+    <div class="kpi-label">Hospitality sessions</div>
+    <div class="kpi-sub">{{ metrics.hosp_sessions }} of {{ metrics.total_sessions }} sessions</div>
+  </div>
+  <div class="card">
+    <div class="kpi">{{ metrics.uncertain_count }}</div>
+    <div class="kpi-label">Uncertain</div>
+    <div class="kpi-sub">{{ metrics.not_hospitality_count }} non-hospitality</div>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="card chart-card">
+    <h3>New Meta-driven companies per week</h3>
+    <canvas id="weeklyChart"></canvas>
+  </div>
+  <div class="card chart-card">
+    <h3>Top industries</h3>
+    <canvas id="industryChart"></canvas>
+  </div>
+</section>
+
+<section class="table-section">
+  <div class="table-controls">
+    <input id="search" type="search" placeholder="Filter by name, domain, country, industry…">
+    <label class="checkbox"><input type="checkbox" id="hospOnly"> Hospitality only</label>
+    <span class="muted small" id="rowCount"></span>
+  </div>
+  <table class="data" id="companies">
+    <thead>
+      <tr>
+        <th data-key="company_name">Company</th>
+        <th data-key="industry">Industry</th>
+        <th data-key="category">Category</th>
+        <th data-key="sessions" class="num">Sessions</th>
+        <th data-key="pages" class="num">Pages</th>
+        <th data-key="country">Country</th>
+        <th data-key="first_visit">First</th>
+        <th data-key="last_visit">Last</th>
+        <th>Method</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<dialog id="editDialog">
+  <form method="dialog" id="editForm">
+    <h3>Correct classification</h3>
+    <p class="muted" id="editName"></p>
+    <label>Category
+      <select name="category">
+        <option value="hospitality">Hospitality</option>
+        <option value="not_hospitality">Not hospitality</option>
+        <option value="uncertain">Uncertain</option>
+      </select>
+    </label>
+    <label>Industry label
+      <input type="text" name="industry" maxlength="60" placeholder="e.g. Hotel">
+    </label>
+    <p class="muted small">This correction overrides the cached verdict for this company's domain. Future uploads will use the corrected value; past uploads stay unchanged.</p>
+    <div class="dialog-actions">
+      <button value="cancel">Cancel</button>
+      <button value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script>
+  window.UPLOAD_ID = {{ upload.id }};
+  window.WEEKLY = {{ weekly | tojson }};
+  window.INDUSTRIES = {{ industries | tojson }};
+</script>
+<script src="/static/app.js"></script>
+{% endblock %}
