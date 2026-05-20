@@ -1,7 +1,7 @@
 databases:
   - name: metaads-db
     plan: free
-    region: frankfurt
+    region: oregon
     databaseName: metaads
     user: metaads
 
@@ -10,7 +10,7 @@ services:
     name: metaads-report
     plan: free
     env: python
-    region: frankfurt
+    region: oregon
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
