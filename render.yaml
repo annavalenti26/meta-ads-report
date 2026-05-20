@@ -1,6 +1,7 @@
 databases:
   - name: metaads-db
     plan: free
+    region: frankfurt
     databaseName: metaads
     user: metaads
 
